@@ -81,7 +81,7 @@ export default function NavBar() {
             className="block py-2 px-4"
             onClick={toggleMenu}
           >
-            Projects
+            Featured
           </Link>
         </div>
       </div>
