@@ -2,19 +2,19 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { Menu, X } from "lucide-react";
-import { useOnClickOutside } from "usehooks-ts";
+
 
 export default function NavBar() {
-  const menuRef = useRef<HTMLDivElement>(null);
-  const [scrolled, setScrolled] = useState(false);
-  const [isOpen, setIsOpen] = useState(false);
+  const ref = useRef<any>(null);
 
-  const toggleMenu = () => setIsOpen((prev) => !prev);
+  const [scrolled, setScrolled] = useState<boolean>(false);
+  const [isOpen, setIsOpen] = useState<boolean>(false);
 
-  // ✅ Close menu only when it's open and click is outside
-  useOnClickOutside(menuRef, () => {
-    if (isOpen) setIsOpen(false);
-  });
+  const toggleMenu = () => {
+    setIsOpen(!isOpen);
+  };
+
+  
 
   useEffect(() => {
     const handleScroll = () => {
@@ -31,68 +31,60 @@ export default function NavBar() {
         scrolled ? "bg-gray-300 text-black" : "bg-black text-white"
       }`}
     >
-      {/* Desktop Nav */}
-      <nav className="hidden md:flex justify-center gap-x-8">
+      <nav className="hidden md:flex relative z-50 flex-row justify-center gap-x-8">
         <Link href="#about-me">About Suraj</Link>
         <Link href="#education">Education</Link>
         <Link href="#experience">Experience</Link>
         <Link href="#skills">Skills</Link>
-        <Link href="#projects">Projects</Link>
+        <Link href="#projects">Featured</Link>
       </nav>
 
-      {/* Mobile Nav Button */}
-      <div className="md:hidden flex justify-end">
+      <div className="md:hidden flex items-center justify-end">
         <button
           onClick={toggleMenu}
           className={`p-2 focus:outline-none border rounded-md ${
             scrolled ? "border-black" : "border-white"
           }`}
-          aria-label="Toggle navigation"
         >
           {isOpen ? <X size={24} /> : <Menu size={24} />}
         </button>
       </div>
 
-      {/* Mobile Dropdown */}
-      {isOpen && (
-        <div ref={menuRef} className="md:hidden mt-2 bg-white text-black rounded-md shadow-md">
+      <div className={`md:hidden ${isOpen ? "block" : "hidden"}`} ref={ref}>
+        <div className="py-2">
           <Link
             href="#about-me"
-            className="block px-4 py-2 hover:bg-gray-100"
+            className="block py-2 px-4"
             onClick={toggleMenu}
           >
-            About Suraj
+            About me
           </Link>
           <Link
             href="#education"
-            className="block px-4 py-2 hover:bg-gray-100"
+            className="block py-2 px-4"
             onClick={toggleMenu}
           >
             Education
           </Link>
           <Link
             href="#experience"
-            className="block px-4 py-2 hover:bg-gray-100"
+            className="block py-2 px-4"
             onClick={toggleMenu}
           >
             Experience
           </Link>
-          <Link
-            href="#skills"
-            className="block px-4 py-2 hover:bg-gray-100"
-            onClick={toggleMenu}
-          >
+          <Link href="#skills" className="block py-2 px-4" onClick={toggleMenu}>
             Skills
           </Link>
           <Link
             href="#projects"
-            className="block px-4 py-2 hover:bg-gray-100"
+            className="block py-2 px-4"
             onClick={toggleMenu}
           >
             Projects
           </Link>
         </div>
-      )}
+      </div>
     </div>
   );
 }
